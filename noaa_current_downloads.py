@@ -772,8 +772,9 @@ def create_station_reference_files(download_selections, output_folder):
         ET.SubElement(waypoint, gpx_tag("type")).text = station_type
 
         # Create the individual station text file.
-        text_path = station_folder / f"{folder_name}.txt"
-
+        station_id = folder_name.rsplit("_", 1)[0]
+        text_path = station_folder / f"{station_id}.txt"
+        
         with text_path.open("w", encoding="utf-8") as file:
             file.write(f"Station ID: {station_id}\n")
             file.write(f"Station Name: {station_name}\n")

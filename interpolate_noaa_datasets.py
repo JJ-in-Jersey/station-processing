@@ -1,5 +1,3 @@
-
-import argparse
 import time
 from datetime import date, timedelta
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -18,57 +16,70 @@ MAX_WORKERS = 8
 
 PROJECT_DIR = Path(__file__).resolve().parent
 STATIONS_DIR = PROJECT_DIR / "stations"
-OUTPUT_DIR = PROJECT_DIR / "interpolated_stations"
+OUTPUT_DIR = STATIONS_DIR
 
-# Dataset date boundaries and interpolation buffers.
+# Dataset date boundaries.
 DATASET_START_MONTH = 12
 DATASET_START_DAY = 1
 
 DATASET_END_MONTH = 1
 DATASET_END_DAY = 31
 
+# Expected distribution of records across three calendar years.
+EXPECTED_YEAR_SHARES = (1 / 14, 12 / 14, 1 / 14)
+YEAR_SHARE_TOLERANCE = 0.01
+
+# Interpolation support buffers.
 FRONT_BUFFER_DAYS = 7
 BACK_BUFFER_DAYS = 14
 
+# Extend final output beyond the target end date.
 OUTPUT_END_BUFFER_DAYS = 7
 
-# Output sampling interval in minutes.
-OUTPUT_INTERVAL_MINUTES = 1  
+# Source NOAA sampling interval.
+SOURCE_INTERVAL_MINUTES = 6
+
+# Allowance for source coverage at buffer boundaries.
+FRONT_BUFFER_TOLERANCE_HOURS = 3
+BACK_BUFFER_TOLERANCE_MINUTES = 180
+
+# Output sampling interval.
+OUTPUT_INTERVAL_MINUTES = 1
+
 
 # ============================================================
 # FUNCTION: get_processing_dates
-# PURPOSE: Define the output period and buffered processing period.
-# ARGS:
-#     year - Requested dataset year.
-# RETURNS:
-#     Output and buffered start/end timestamps.
+# PURPOSE: Define output and buffered processing boundaries.
 # ============================================================
 
 def get_processing_dates(year):
 
-    # Define the target dataset period.
     target_start = date(
-        year - 1, DATASET_START_MONTH, DATASET_START_DAY
-    )
-    target_end = date(
-        year + 1, DATASET_END_MONTH, DATASET_END_DAY
+        year - 1,
+        DATASET_START_MONTH,
+        DATASET_START_DAY
     )
 
-    # Extend the output period by seven days at the end.
+    target_end = date(
+        year + 1,
+        DATASET_END_MONTH,
+        DATASET_END_DAY
+    )
+
     output_end = target_end + timedelta(
         days=OUTPUT_END_BUFFER_DAYS
     )
 
-    # Extend the processing period for interpolation support.
     buffer_start = target_start - timedelta(
         days=FRONT_BUFFER_DAYS
     )
+
     buffer_end = output_end + timedelta(
         days=BACK_BUFFER_DAYS - OUTPUT_END_BUFFER_DAYS
     )
 
-    # Convert dates to complete one-minute timestamp boundaries.
     target_start = pd.Timestamp(target_start)
+
     output_end = (
         pd.Timestamp(output_end)
         + pd.Timedelta(days=1)
@@ -76,6 +87,7 @@ def get_processing_dates(year):
     )
 
     buffer_start = pd.Timestamp(buffer_start)
+
     buffer_end = (
         pd.Timestamp(buffer_end)
         + pd.Timedelta(days=1)
@@ -87,32 +99,29 @@ def get_processing_dates(year):
 
 # ============================================================
 # FUNCTION: create_time_index
-# PURPOSE: Create the common one-minute GMT processing timeline.
-# ARGS:
-#     buffer_start - Beginning of buffered processing period.
-#     buffer_end - End of buffered processing period.
-# RETURNS:
-#     Pandas DatetimeIndex at the configured interval.
+# PURPOSE: Create a one-minute GMT output timeline.
 # ============================================================
 
-def create_time_index(buffer_start, buffer_end):
+def create_time_index(start, end):
 
     return pd.date_range(
-        start=buffer_start,
-        end=buffer_end,
+        start=start,
+        end=end,
         freq=f"{OUTPUT_INTERVAL_MINUTES}min"
     )
+
 
 # ============================================================
 # FUNCTION: load_station_data
 # PURPOSE: Load and organize raw NOAA station CSV files.
-# ARGS:
-#     stations_dir - Folder containing station subfolders.
-# RETURNS:
-#     Dictionary of station IDs and their DataFrames.
 # ============================================================
 
 def load_station_data(stations_dir):
+
+    if not stations_dir.exists():
+        raise FileNotFoundError(
+            f"Stations folder not found: {stations_dir}"
+        )
 
     station_data = {}
 
@@ -121,7 +130,10 @@ def load_station_data(stations_dir):
         if not station_folder.is_dir():
             continue
 
-        station_id, station_type = station_folder.name.rsplit("_", 1)
+        try:
+            station_id, station_type = station_folder.name.rsplit("_", 1)
+        except ValueError:
+            continue
 
         if station_type not in ("H", "S"):
             continue
@@ -131,20 +143,30 @@ def load_station_data(stations_dir):
         )
 
         if not csv_files:
-            print(f"WARNING: No download CSV found for {station_folder.name}")
+            print(
+                f"WARNING: No download CSV found for "
+                f"{station_folder.name}"
+            )
             continue
 
         if len(csv_files) > 1:
             raise ValueError(
-                f"Multiple download CSV files found in {station_folder.name}"
+                f"Multiple download CSV files found in "
+                f"{station_folder.name}"
             )
 
         df = pd.read_csv(csv_files[0])
 
-        df["Time"] = pd.to_datetime(df["Time"], errors="raise")
+        # Interpret timestamps as GMT/UTC.
+        df["Time"] = (
+            pd.to_datetime(df["Time"], utc=True, errors="raise")
+            .dt.tz_localize(None)
+        )
+
         df = df.sort_values("Time").reset_index(drop=True)
 
-        station_data[station_id] = {
+        station_data[station_folder.name] = {
+            "station_id": station_id,
             "type": station_type,
             "data": df
         }
@@ -153,21 +175,171 @@ def load_station_data(stations_dir):
 
 
 # ============================================================
-# FUNCTION: validate_station_data
-# PURPOSE: Validate raw NOAA station data before interpolation.
-# ARGS:
-#     station_data - Dictionary of loaded station DataFrames.
-# RETURNS:
-#     valid_stations - Dictionary of stations passing validation.
-#     failures - List of station-specific validation failures.
+# FUNCTION: detect_dataset_year
+# PURPOSE: Identify and validate the dataset year using the
+#          distribution of records across three calendar years.
 # ============================================================
 
-def validate_station_data(station_data):
+def detect_dataset_year(station_data):
+
+    failures = []
+    detected_years = {}
+
+    for station_key, station_info in station_data.items():
+
+        df = station_info["data"]
+
+        try:
+            if df.empty:
+                raise ValueError("CSV contains no records.")
+
+            years = sorted(
+                df["Time"].dt.year.unique()
+            )
+
+            # Require exactly three consecutive calendar years.
+            if len(years) != 3:
+                raise ValueError(
+                    f"Expected exactly 3 calendar years; found {years}"
+                )
+
+            if not (
+                years[1] == years[0] + 1
+                and years[2] == years[1] + 1
+            ):
+                raise ValueError(
+                    f"Calendar years are not consecutive: {years}"
+                )
+
+            # The middle calendar year identifies the dataset.
+            dataset_year = int(years[1])
+
+            # Exclude interpolation buffers from the distribution.
+            dataset_start = pd.Timestamp(
+                date(
+                    dataset_year - 1,
+                    DATASET_START_MONTH,
+                    DATASET_START_DAY
+                )
+            )
+
+            dataset_end = (
+                pd.Timestamp(
+                    date(
+                        dataset_year + 1,
+                        DATASET_END_MONTH,
+                        DATASET_END_DAY
+                    )
+                )
+                + pd.Timedelta(days=1)
+                - pd.Timedelta(seconds=1)
+            )
+
+            core_data = df[
+                (df["Time"] >= dataset_start)
+                & (df["Time"] <= dataset_end)
+            ]
+
+            if core_data.empty:
+                raise ValueError(
+                    "No records found within configured dataset boundaries."
+                )
+
+            counts = (
+                core_data["Time"]
+                .dt.year
+                .value_counts()
+                .reindex(years, fill_value=0)
+            )
+
+            total_records = int(counts.sum())
+
+            actual_shares = (
+                counts.to_numpy(dtype=float) / total_records
+            )
+
+            share_errors = [
+                abs(actual - expected)
+                for actual, expected
+                in zip(actual_shares, EXPECTED_YEAR_SHARES)
+            ]
+
+            if any(
+                error > YEAR_SHARE_TOLERANCE
+                for error in share_errors
+            ):
+
+                percentages = [
+                    f"{share * 100:.2f}%"
+                    for share in actual_shares
+                ]
+
+                raise ValueError(
+                    f"Record distribution mismatch. "
+                    f"Years: {years}; "
+                    f"record counts: {counts.tolist()}; "
+                    f"actual shares: {percentages}; "
+                    f"expected shares: 7.14%, 85.71%, 7.14% "
+                    f"(tolerance +/- 1 percentage point)."
+                )
+
+            detected_years[station_key] = dataset_year
+
+        except Exception as error:
+
+            failures.append(
+                f"{station_key}: {error}"
+            )
+
+    # Confirm that every station identifies the same dataset year.
+    unique_years = sorted(set(detected_years.values()))
+
+    if len(unique_years) > 1:
+
+        failures.append(
+            f"Stations identify different dataset years: {unique_years}"
+        )
+
+    if failures:
+        return None, failures
+
+    if not detected_years:
+        return None, ["No stations passed dataset-year detection."]
+
+    dataset_year = next(iter(detected_years.values()))
+
+    return dataset_year, []
+
+
+# ============================================================
+# FUNCTION: validate_station_data
+# PURPOSE: Validate raw station data and interpolation coverage.
+# ============================================================
+
+def validate_station_data(
+    station_data,
+    buffer_start,
+    buffer_end
+):
 
     valid_stations = {}
     failures = []
 
-    for station_id, station_info in station_data.items():
+    expected_interval = pd.Timedelta(
+        minutes=SOURCE_INTERVAL_MINUTES
+    )
+
+    earliest_allowed = (
+        buffer_start
+        + pd.Timedelta(hours=FRONT_BUFFER_TOLERANCE_HOURS)
+    )
+
+    latest_allowed = (
+        buffer_end
+        - pd.Timedelta(minutes=BACK_BUFFER_TOLERANCE_MINUTES)
+    )
+
+    for station_key, station_info in station_data.items():
 
         df = station_info["data"]
 
@@ -184,12 +356,50 @@ def validate_station_data(station_data):
             if not df["Time"].is_monotonic_increasing:
                 raise ValueError("Timestamps are not chronological.")
 
+            # Confirm sufficient beginning interpolation support.
+            if df["Time"].iloc[0] > earliest_allowed:
+                raise ValueError(
+                    f"Insufficient beginning coverage. "
+                    f"First record: {df['Time'].iloc[0]}; "
+                    f"latest acceptable: {earliest_allowed}"
+                )
+
+            # Confirm sufficient ending interpolation support.
+            if df["Time"].iloc[-1] < latest_allowed:
+                raise ValueError(
+                    f"Insufficient ending coverage. "
+                    f"Last record: {df['Time'].iloc[-1]}; "
+                    f"earliest acceptable: {latest_allowed}"
+                )
+
+            # Harmonic stations use six-minute prediction intervals.
+            # Subordinate stations report tidal events and do not
+            # use the harmonic six-minute interval requirement.
+            if station_info["type"] == "H":
+
+                intervals = df["Time"].diff().dropna()
+
+                if (
+                    (intervals <= pd.Timedelta(0)).any()
+                    or (intervals % expected_interval != pd.Timedelta(0)).any()
+                ):
+                    raise ValueError(
+                        "Invalid harmonic source intervals found. "
+                        "Intervals must be positive multiples of six minutes."
+                    )
+
+            # Validate signed current velocity.
             column = "Velocity_Major"
 
             if column not in df.columns:
-                raise ValueError(f"Missing required column: {column}")
+                raise ValueError(
+                    f"Missing required column: {column}"
+                )
 
-            values = pd.to_numeric(df[column], errors="coerce")
+            values = pd.to_numeric(
+                df[column],
+                errors="coerce"
+            )
 
             if values.isna().any():
                 raise ValueError(
@@ -201,11 +411,19 @@ def validate_station_data(station_data):
                     f"Non-finite numeric values found in {column}."
                 )
 
-            valid_stations[station_id] = station_info
+            if len(df) < 4:
+                raise ValueError(
+                    "Insufficient observations for cubic spline."
+                )
+
+            df["Velocity_Major"] = values
+
+            valid_stations[station_key] = station_info
 
         except Exception as error:
+
             failures.append(
-                f"{station_id}: {error}"
+                f"{station_key}: {error}"
             )
 
     return valid_stations, failures
@@ -213,42 +431,237 @@ def validate_station_data(station_data):
 
 # ============================================================
 # FUNCTION: interpolate_station
-# PURPOSE: Interpolate signed station velocity onto a one-minute timeline.
-# ARGS:
-#     df - Validated NOAA station DataFrame.
-#     time_index - Common one-minute processing timeline.
-# RETURNS:
-#     Pandas Series of interpolated signed velocities.
+# PURPOSE: Interpolate signed current velocity using a cubic spline.
 # ============================================================
 
 def interpolate_station(df, time_index):
 
-    # Extract elapsed seconds from the first observation.
     source_time = (
         df["Time"] - df["Time"].iloc[0]
     ).dt.total_seconds().to_numpy()
+
+    velocity = df["Velocity_Major"].to_numpy(dtype=float)
 
     target_time = (
         time_index - df["Time"].iloc[0]
     ).total_seconds().to_numpy()
 
-    # Extract signed current velocities.
-    velocity = pd.to_numeric(
-        df["Velocity_Major"]
-    ).to_numpy()
-
-    # Create the cubic spline.
     spline = CubicSpline(
         source_time,
         velocity,
         extrapolate=False
     )
 
-    # Interpolate onto the one-minute timeline.
-    interpolated_velocity = spline(target_time)
+    interpolated = spline(target_time)
 
-    return pd.Series(
-        interpolated_velocity,
-        index=time_index,
-        name="Velocity_Major"
+    if not np.isfinite(interpolated).all():
+        raise ValueError(
+            "Interpolation produced missing or non-finite values."
+        )
+
+    return interpolated
+
+
+# ============================================================
+# FUNCTION: process_station
+# PURPOSE: Interpolate one station and write its output CSV.
+# ============================================================
+
+def process_station(
+    station_key,
+    station_info,
+    output_index,
+    output_dir
+):
+
+    df = station_info["data"]
+
+    # Use all source observations to construct the spline.
+    # Evaluate only over the requested output timeline.
+    interpolated = interpolate_station(
+        df,
+        output_index
     )
+
+    output_df = pd.DataFrame({
+        "time": output_index,
+        "velocity": interpolated
+    })
+
+    # Write output directly into the existing station folder.
+    station_folder = output_dir / station_key
+
+    station_id = station_key.rsplit("_", 1)[0]
+    output_file = station_folder / f"interpolated_{station_id}.csv"
+    
+    output_df.to_csv(
+        output_file,
+        index=False,
+        date_format="%Y-%m-%d %H:%M:%S"
+    )
+
+    return station_key, len(output_df)
+
+
+# ============================================================
+# PROGRAM ENTRY POINT
+# PURPOSE: Load, detect, validate, and interpolate all stations.
+# ============================================================
+
+start_time = time.perf_counter()
+
+print("\nNOAA CURRENT INTERPOLATION")
+print("==========================")
+
+# Load station data.
+print("\nLoading station data...")
+
+station_data = load_station_data(STATIONS_DIR)
+
+print(f"Stations loaded: {len(station_data)}")
+
+if not station_data:
+    print("\nNo station datasets found.")
+
+else:
+
+    # Identify and validate the dataset year.
+    print("\nChecking dataset year and record distribution...")
+
+    dataset_year, year_failures = detect_dataset_year(
+        station_data
+    )
+
+    if year_failures:
+
+        print("\nDATASET YEAR VALIDATION FAILURES")
+
+        for failure in year_failures:
+            print(f"  {failure}")
+
+        print("\nProcessing stopped. No interpolation performed.")
+
+    else:
+
+        print(f"Detected dataset year: {dataset_year}")
+
+        (
+            target_start,
+            output_end,
+            buffer_start,
+            buffer_end
+        ) = get_processing_dates(dataset_year)
+
+        print(f"\nOutput begins:         {target_start}")
+        print(f"Output ends:           {output_end}")
+        print(f"Processing begins:     {buffer_start}")
+        print(f"Processing ends:       {buffer_end}")
+
+        # Validate source coverage and contents.
+        print("\nValidating station data...")
+
+        valid_stations, failures = validate_station_data(
+            station_data,
+            buffer_start,
+            buffer_end
+        )
+
+        print(f"Stations valid:  {len(valid_stations)}")
+        print(f"Stations failed: {len(failures)}")
+
+        if failures:
+
+            print("\nSTATION VALIDATION FAILURES")
+
+            for failure in failures:
+                print(f"  {failure}")
+
+            print("\nProcessing stopped. No interpolation performed.")
+
+        else:
+
+            # Create the output timeline.
+            output_index = create_time_index(
+                target_start,
+                output_end
+            )
+
+            print(f"\nOutput records/station: {len(output_index):,}")
+            print(f"Workers configured:     {MAX_WORKERS}")
+
+            print("\nStarting parallel interpolation...")
+
+            successful = []
+            processing_failures = []
+
+            with ThreadPoolExecutor(
+                max_workers=MAX_WORKERS
+            ) as executor:
+
+                futures = {
+                    executor.submit(
+                        process_station,
+                        station_key,
+                        station_info,
+                        output_index,
+                        OUTPUT_DIR
+                    ): station_key
+
+                    for station_key, station_info
+                    in valid_stations.items()
+                }
+
+                for future in as_completed(futures):
+
+                    station_key = futures[future]
+
+                    try:
+                        result = future.result()
+
+                        successful.append(result)
+
+                        print(
+                            f"Completed {result[0]}: "
+                            f"{result[1]:,} records"
+                        )
+
+                    except Exception as error:
+
+                        processing_failures.append(
+                            f"{station_key}: {error}"
+                        )
+
+                        print(
+                            f"FAILED {station_key}: {error}"
+                        )
+
+            # Final processing summary.
+            elapsed = time.perf_counter() - start_time
+
+            print("\nINTERPOLATION SUMMARY")
+            print("=====================")
+
+            print(f"\nDetected year:         {dataset_year}")
+            print(f"Stations loaded:       {len(station_data)}")
+            print(f"Stations valid:        {len(valid_stations)}")
+            print(f"Stations successful:   {len(successful)}")
+            print(f"Stations failed:       {len(processing_failures)}")
+
+            print(f"\nRecords per station:   {len(output_index):,}")
+
+            print(
+                f"Total records written: "
+                f"{sum(result[1] for result in successful):,}"
+            )
+
+            print(f"\nElapsed time: {elapsed:.2f} seconds")
+            print(f"Output folder: {OUTPUT_DIR}")
+
+            if processing_failures:
+
+                print("\nPROCESSING FAILURES")
+
+                for failure in processing_failures:
+                    print(f"  {failure}")
+
+            print("\nProcessing complete.")
