@@ -12,7 +12,7 @@ from scipy.interpolate import CubicSpline
 # CONFIGURATION
 # ============================================================
 
-MAX_WORKERS = 8
+MAX_WORKERS = 16
 
 PROJECT_DIR = Path(__file__).resolve().parent
 STATIONS_DIR = PROJECT_DIR / "stations"
@@ -318,8 +318,8 @@ def detect_dataset_year(station_data):
 
 def validate_station_data(
     station_data,
-    buffer_start,
-    buffer_end
+    target_start,
+    output_end
 ):
 
     valid_stations = {}
@@ -330,13 +330,13 @@ def validate_station_data(
     )
 
     earliest_allowed = (
-        buffer_start
-        + pd.Timedelta(hours=FRONT_BUFFER_TOLERANCE_HOURS)
+        target_start
+        - pd.Timedelta(hours=FRONT_BUFFER_TOLERANCE_HOURS)
     )
 
     latest_allowed = (
-        buffer_end
-        - pd.Timedelta(minutes=BACK_BUFFER_TOLERANCE_MINUTES)
+        output_end
+        + pd.Timedelta(minutes=BACK_BUFFER_TOLERANCE_MINUTES)
     )
 
     for station_key, station_info in station_data.items():
@@ -485,7 +485,7 @@ def process_station(
 
     output_df = pd.DataFrame({
         "time": output_index,
-        "velocity": interpolated
+        "velocity": np.round(interpolated, 3)
     })
 
     # Write output directly into the existing station folder.
@@ -503,165 +503,170 @@ def process_station(
     return station_key, len(output_df)
 
 
+
 # ============================================================
-# PROGRAM ENTRY POINT
-# PURPOSE: Load, detect, validate, and interpolate all stations.
+# MAIN PROGRAM
+# PURPOSE: Load, validate, and interpolate NOAA station data.
+# ARGS: None. Dataset year is detected from the source data.
+# RETURNS: None. Executes station interpolation and saves output.
 # ============================================================
 
-start_time = time.perf_counter()
+if __name__ == "__main__":
 
-print("\nNOAA CURRENT INTERPOLATION")
-print("==========================")
+    start_time = time.perf_counter()
 
-# Load station data.
-print("\nLoading station data...")
+    print("\nNOAA CURRENT INTERPOLATION")
+    print("==========================")
 
-station_data = load_station_data(STATIONS_DIR)
+    # Load station data.
+    print("\nLoading station data...")
 
-print(f"Stations loaded: {len(station_data)}")
+    station_data = load_station_data(STATIONS_DIR)
 
-if not station_data:
-    print("\nNo station datasets found.")
+    print(f"Stations loaded: {len(station_data)}")
 
-else:
-
-    # Identify and validate the dataset year.
-    print("\nChecking dataset year and record distribution...")
-
-    dataset_year, year_failures = detect_dataset_year(
-        station_data
-    )
-
-    if year_failures:
-
-        print("\nDATASET YEAR VALIDATION FAILURES")
-
-        for failure in year_failures:
-            print(f"  {failure}")
-
-        print("\nProcessing stopped. No interpolation performed.")
+    if not station_data:
+        print("\nNo station datasets found.")
 
     else:
 
-        print(f"Detected dataset year: {dataset_year}")
+        # Identify and validate the dataset year.
+        print("\nChecking dataset year and record distribution...")
 
-        (
-            target_start,
-            output_end,
-            buffer_start,
-            buffer_end
-        ) = get_processing_dates(dataset_year)
-
-        print(f"\nOutput begins:         {target_start}")
-        print(f"Output ends:           {output_end}")
-        print(f"Processing begins:     {buffer_start}")
-        print(f"Processing ends:       {buffer_end}")
-
-        # Validate source coverage and contents.
-        print("\nValidating station data...")
-
-        valid_stations, failures = validate_station_data(
-            station_data,
-            buffer_start,
-            buffer_end
+        dataset_year, year_failures = detect_dataset_year(
+            station_data
         )
 
-        print(f"Stations valid:  {len(valid_stations)}")
-        print(f"Stations failed: {len(failures)}")
+        if year_failures:
 
-        if failures:
+            print("\nDATASET YEAR VALIDATION FAILURES")
 
-            print("\nSTATION VALIDATION FAILURES")
-
-            for failure in failures:
+            for failure in year_failures:
                 print(f"  {failure}")
 
             print("\nProcessing stopped. No interpolation performed.")
 
         else:
 
-            # Create the output timeline.
-            output_index = create_time_index(
+            print(f"Detected dataset year: {dataset_year}")
+
+            (
+                target_start,
+                output_end,
+                buffer_start,
+                buffer_end
+            ) = get_processing_dates(dataset_year)
+
+            print(f"\nOutput begins:         {target_start}")
+            print(f"Output ends:           {output_end}")
+            print(f"Processing begins:     {buffer_start}")
+            print(f"Processing ends:       {buffer_end}")
+
+            # Validate source coverage and contents.
+            print("\nValidating station data...")
+
+            valid_stations, failures = validate_station_data(
+                station_data,
                 target_start,
                 output_end
             )
 
-            print(f"\nOutput records/station: {len(output_index):,}")
-            print(f"Workers configured:     {MAX_WORKERS}")
+            print(f"Stations valid:  {len(valid_stations)}")
+            print(f"Stations failed: {len(failures)}")
 
-            print("\nStarting parallel interpolation...")
+            if failures:
 
-            successful = []
-            processing_failures = []
+                print("\nSTATION VALIDATION FAILURES")
 
-            with ThreadPoolExecutor(
-                max_workers=MAX_WORKERS
-            ) as executor:
-
-                futures = {
-                    executor.submit(
-                        process_station,
-                        station_key,
-                        station_info,
-                        output_index,
-                        OUTPUT_DIR
-                    ): station_key
-
-                    for station_key, station_info
-                    in valid_stations.items()
-                }
-
-                for future in as_completed(futures):
-
-                    station_key = futures[future]
-
-                    try:
-                        result = future.result()
-
-                        successful.append(result)
-
-                        print(
-                            f"Completed {result[0]}: "
-                            f"{result[1]:,} records"
-                        )
-
-                    except Exception as error:
-
-                        processing_failures.append(
-                            f"{station_key}: {error}"
-                        )
-
-                        print(
-                            f"FAILED {station_key}: {error}"
-                        )
-
-            # Final processing summary.
-            elapsed = time.perf_counter() - start_time
-
-            print("\nINTERPOLATION SUMMARY")
-            print("=====================")
-
-            print(f"\nDetected year:         {dataset_year}")
-            print(f"Stations loaded:       {len(station_data)}")
-            print(f"Stations valid:        {len(valid_stations)}")
-            print(f"Stations successful:   {len(successful)}")
-            print(f"Stations failed:       {len(processing_failures)}")
-
-            print(f"\nRecords per station:   {len(output_index):,}")
-
-            print(
-                f"Total records written: "
-                f"{sum(result[1] for result in successful):,}"
-            )
-
-            print(f"\nElapsed time: {elapsed:.2f} seconds")
-            print(f"Output folder: {OUTPUT_DIR}")
-
-            if processing_failures:
-
-                print("\nPROCESSING FAILURES")
-
-                for failure in processing_failures:
+                for failure in failures:
                     print(f"  {failure}")
 
-            print("\nProcessing complete.")
+                print("\nProcessing stopped. No interpolation performed.")
+
+            else:
+
+                # Create the output timeline.
+                output_index = create_time_index(
+                    target_start,
+                    output_end
+                )
+
+                print(f"\nOutput records/station: {len(output_index):,}")
+                print(f"Workers configured:     {MAX_WORKERS}")
+
+                print("\nStarting parallel interpolation...")
+
+                successful = []
+                processing_failures = []
+
+                with ThreadPoolExecutor(
+                    max_workers=MAX_WORKERS
+                ) as executor:
+
+                    futures = {
+                        executor.submit(
+                            process_station,
+                            station_key,
+                            station_info,
+                            output_index,
+                            OUTPUT_DIR
+                        ): station_key
+
+                        for station_key, station_info
+                        in valid_stations.items()
+                    }
+
+                    for future in as_completed(futures):
+
+                        station_key = futures[future]
+
+                        try:
+                            result = future.result()
+
+                            successful.append(result)
+
+                            print(
+                                f"Completed {result[0]}: "
+                                f"{result[1]:,} records"
+                            )
+
+                        except Exception as error:
+
+                            processing_failures.append(
+                                f"{station_key}: {error}"
+                            )
+
+                            print(
+                                f"FAILED {station_key}: {error}"
+                            )
+
+                # Final processing summary.
+                elapsed = time.perf_counter() - start_time
+
+                print("\nINTERPOLATION SUMMARY")
+                print("=====================")
+
+                print(f"\nDetected year:         {dataset_year}")
+                print(f"Stations loaded:       {len(station_data)}")
+                print(f"Stations valid:        {len(valid_stations)}")
+                print(f"Stations successful:   {len(successful)}")
+                print(f"Stations failed:       {len(processing_failures)}")
+
+                print(f"\nRecords per station:   {len(output_index):,}")
+
+                print(
+                    f"Total records written: "
+                    f"{sum(result[1] for result in successful):,}"
+                )
+
+                print(f"\nElapsed time: {elapsed:.2f} seconds")
+                print(f"Output folder: {OUTPUT_DIR}")
+
+                if processing_failures:
+
+                    print("\nPROCESSING FAILURES")
+
+                    for failure in processing_failures:
+                        print(f"  {failure}")
+
+                print("\nProcessing complete.")
