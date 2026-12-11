@@ -1,0 +1,11 @@
+# NOAA metadata cache
+station_metadata_*.json
+
+# Generated current prediction data
+/stations/
+
+# macOS
+.DS_Store
+
+# request reporting
+http_request_log*.csv
