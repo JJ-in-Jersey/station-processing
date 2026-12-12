@@ -768,7 +768,7 @@ def create_station_reference_files(download_selections, output_folder):
 
         ET.SubElement(waypoint, gpx_tag("name")).text = station_id
         ET.SubElement(waypoint, gpx_tag("desc")).text = station_name
-        ET.SubElement(waypoint, gpx_tag("sym")).text = "Symbol-Pin-Green"
+        ET.SubElement(waypoint, gpx_tag("sym")).text = "Symbol-Spot-Red"
         ET.SubElement(waypoint, gpx_tag("type")).text = station_type
 
         # Create the individual station text file.
