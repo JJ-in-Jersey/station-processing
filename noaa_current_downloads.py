@@ -208,17 +208,23 @@ def request_current_prediction_locations():
 
 
 def get_available_locations(data):
+    """
+    Build the region -> state -> stations hierarchy.
 
-    # Index every geographic group or station by its parent group ID.
+    Traverse all group levels below each state so stations are found
+    regardless of their depth in NOAA's geographic hierarchy.
+    """
+
+    # Index every row by its parent group ID.
     children_by_parent = {}
 
     for row in data:
         parent_id = row.get("parentGroupID")
-
         if parent_id is not None:
             children_by_parent.setdefault(str(parent_id), []).append(row)
 
-    # Build the top-level region dictionary.
+    # Level 1 = regions
+    # Level 2 = states
     locations = {
         row["groupName"]: {
             "id": row["groupID"],
@@ -228,60 +234,49 @@ def get_available_locations(data):
         if row.get("level") == "1"
     }
 
-    # Build the state dictionaries and collect all descendant stations.
-    for region_name, region_value in locations.items():
+    for region_value in locations.values():
 
-        region_id = str(region_value["id"])
+        # Find the states belonging to this region.
+        for row in data:
+            if (
+                row.get("level") == "2"
+                and str(row.get("parentGroupID")) == str(region_value["id"])
+            ):
+                state_name = row["groupName"]
 
-        state_rows = [
-            row for row in data
-            if row.get("level") == "2"
-            and str(row.get("parentGroupID")) == region_id
-        ]
+                state_value = {
+                    "id": row["groupID"],
+                    "stations": {}
+                }
 
-        for state_row in state_rows:
+                # Traverse every descendant group below this state.
+                groups_to_visit = [str(row["groupID"])]
+                visited_groups = set()
 
-            state_name = state_row["groupName"]
-            state_id = str(state_row["groupID"])
+                while groups_to_visit:
+                    current_group_id = groups_to_visit.pop()
 
-            state_value = {
-                "id": state_row["groupID"],
-                "stations": {}
-            }
+                    if current_group_id in visited_groups:
+                        continue
 
-            # Traverse every nested group beneath this state.
-            pending = list(children_by_parent.get(state_id, []))
-            visited_groups = set()
+                    visited_groups.add(current_group_id)
 
-            while pending:
+                    for child in children_by_parent.get(current_group_id, []):
 
-                row = pending.pop()
+                        # A row with a stationID is a station.
+                        station_id = child.get("stationID")
 
-                # A station is identified by stationID, not its level.
-                station_id = row.get("stationID")
+                        if station_id:
+                            state_value["stations"][station_id] = child
 
-                if station_id:
-                    state_value["stations"][station_id] = row
-                    continue
+                        # Otherwise, continue down into the child group.
+                        else:
+                            child_group_id = child.get("groupID")
 
-                # Otherwise, continue through the child group.
-                group_id = row.get("groupID")
+                            if child_group_id is not None:
+                                groups_to_visit.append(str(child_group_id))
 
-                if group_id is None:
-                    continue
-
-                group_id = str(group_id)
-
-                if group_id in visited_groups:
-                    continue
-
-                visited_groups.add(group_id)
-
-                pending.extend(
-                    children_by_parent.get(group_id, [])
-                )
-
-            region_value["states"][state_name] = state_value
+                region_value["states"][state_name] = state_value
 
     return locations
 
@@ -559,11 +554,31 @@ def get_station_metadata(stations_df):
 
         print(f"Saved NOAA metadata: {filename}")
 
-    # Convert the metadata into a DataFrame.
-    metadata_df = pd.DataFrame(metadata_data["stations"])
+    # Validate the metadata response before filtering. A cache or NOAA
+    # response that omits selected stations must not silently shrink the
+    # station list.
+    if not isinstance(metadata_data, dict) or not isinstance(metadata_data.get("stations"), list):
+        raise ValueError(
+            "NOAA station metadata has an unexpected structure: "
+            "expected a dictionary containing a 'stations' list."
+        )
 
-    # Retain only the stations selected by the user.
+    metadata_df = pd.DataFrame(metadata_data["stations"])
+    if "id" not in metadata_df.columns:
+        raise ValueError("NOAA station metadata does not contain an 'id' field.")
+
+    # Retain only the stations selected by the user, then reconcile IDs.
     selected_ids = set(stations_df["station_id"].astype(str))
+    available_ids = set(metadata_df["id"].dropna().astype(str))
+    missing_ids = sorted(selected_ids - available_ids)
+
+    if missing_ids:
+        raise ValueError(
+            f"NOAA metadata is missing {len(missing_ids)} selected station(s): "
+            + ", ".join(missing_ids)
+            + ". The program stopped rather than silently excluding them. "
+              "Refresh/check the metadata cache or verify these stations with NOAA."
+        )
 
     metadata_df = metadata_df[
         metadata_df["id"].astype(str).isin(selected_ids)
@@ -894,6 +909,61 @@ def get_download_date_range(year):
 # RETURNS: Station ID after successfully saving its prediction data.
 # ============================================================
 
+def audit_prediction_data(
+    station_id,
+    station_type,
+    combined_df,
+    empty_chunks,
+    expected_interval_minutes=None,
+):
+    """Report coverage and duplicate/gap indicators without altering data."""
+
+    timestamps = pd.to_datetime(combined_df["Time"], errors="coerce")
+    invalid_times = int(timestamps.isna().sum())
+
+    duplicate_columns = ["Time"]
+    if station_type == "S" and "Bin" in combined_df.columns:
+        duplicate_columns.append("Bin")
+
+    duplicate_count = int(combined_df.duplicated(subset=duplicate_columns).sum())
+
+    print(f"  {station_id}: Data integrity check")
+    print(f"    Records received before deduplication: {len(combined_df):,}")
+    print(f"    First timestamp: {timestamps.min() if timestamps.notna().any() else 'unavailable'}")
+    print(f"    Last timestamp:  {timestamps.max() if timestamps.notna().any() else 'unavailable'}")
+    print(f"    Duplicate records by {', '.join(duplicate_columns)}: {duplicate_count:,}")
+
+    if invalid_times:
+        print(f"    WARNING: {invalid_times:,} records have unparseable timestamps.")
+
+    if empty_chunks:
+        print(f"    WARNING: {len(empty_chunks)} requested date chunk(s) returned no records:")
+        for chunk_start, chunk_end in empty_chunks:
+            print(f"      {chunk_start:%Y-%m-%d} through {chunk_end:%Y-%m-%d}")
+
+    # Harmonic requests use a six-minute interval. Subordinate max_slack
+    # predictions are event-based and must not be judged by fixed spacing.
+    if expected_interval_minutes is not None and timestamps.notna().sum() > 1:
+        ordered = timestamps.dropna().sort_values().drop_duplicates()
+        gaps = ordered.diff().dropna()
+        expected = pd.Timedelta(minutes=expected_interval_minutes)
+        large_gaps = gaps[gaps > expected * 1.5]
+        if not large_gaps.empty:
+            tolerance_minutes = expected_interval_minutes * 1.5
+            print(
+                f"    WARNING: {len(large_gaps):,} time gap(s) exceed "
+                f"the {expected_interval_minutes}-minute interval "
+                f"(1.5x tolerance); largest gap: {large_gaps.max()}."
+            )
+        else:
+            tolerance_minutes = expected_interval_minutes * 1.5
+            print(
+                f"    No gaps greater than {tolerance_minutes:g} minutes detected."
+            )
+    elif station_type == "S":
+        print("    Fixed-interval gap test skipped (max_slack data are event-based).")
+
+
 def download_one_harmonic_station(station_id, output_folder, year):
 
     base_url = (
@@ -907,6 +977,7 @@ def download_one_harmonic_station(station_id, output_folder, year):
     print(f"\nDownloading harmonic predictions: {station_id}")
 
     station_data = []
+    empty_chunks = []
     chunk_start = start_date
 
     while chunk_start <= end_date:
@@ -1173,6 +1244,8 @@ def download_one_harmonic_station(station_id, output_folder, year):
 
         if not chunk_df.empty:
             station_data.append(chunk_df)
+        else:
+            empty_chunks.append((chunk_start, chunk_end))
 
         chunk_start = next_month
 
@@ -1181,8 +1254,12 @@ def download_one_harmonic_station(station_id, output_folder, year):
             f"No harmonic prediction data returned for station {station_id}."
         )
 
-    # Combine all monthly downloads.
+    # Combine all monthly downloads and audit before removing duplicates.
     combined_df = pd.concat(station_data, ignore_index=True)
+    audit_prediction_data(
+        station_id, "H", combined_df, empty_chunks,
+        expected_interval_minutes=6,
+    )
 
     # Sort chronologically and remove duplicate timestamps.
     combined_df["_sort_time"] = pd.to_datetime(
@@ -1235,6 +1312,7 @@ def download_one_subordinate_station(station_id, output_folder, year):
     print(f"\nDownloading subordinate predictions: {station_id}")
 
     station_data = []
+    empty_chunks = []
     chunk_start = start_date
 
     while chunk_start <= end_date:
@@ -1509,9 +1587,11 @@ def download_one_subordinate_station(station_id, output_folder, year):
                 f"Response: {response.text[:500]}"
             )
 
-        # Append this date-range download.
+        # Append this date-range download and record empty chunks.
         if not chunk_df.empty:
             station_data.append(chunk_df)
+        else:
+            empty_chunks.append((chunk_start, chunk_end))
 
         # Begin the next request on the day after this chunk ends.
         chunk_start = chunk_end + timedelta(days=1)
@@ -1522,8 +1602,11 @@ def download_one_subordinate_station(station_id, output_folder, year):
             f"for station {station_id}."
         )
 
-    # Combine all date-range downloads.
+    # Combine all date-range downloads and audit before deduplication.
     combined_df = pd.concat(station_data, ignore_index=True)
+    audit_prediction_data(
+        station_id, "S", combined_df, empty_chunks,
+    )
 
     # Sort chronologically and remove duplicate timestamps.
     combined_df["_sort_time"] = pd.to_datetime(
@@ -1932,7 +2015,6 @@ if __name__ == "__main__":
     year = args.year
 
     locations = request_current_prediction_locations()
-    
     regions = get_available_locations(locations)
 
     # Uncomment to display all NOAA regions, states, and stations.
