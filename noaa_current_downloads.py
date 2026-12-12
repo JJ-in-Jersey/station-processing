@@ -206,28 +206,82 @@ def request_current_prediction_locations():
 # RETURNS: Nested dictionary of regions, states, and stations.
 # ============================================================
 
+
 def get_available_locations(data):
-    # level 1 = regions
-    # level 2 = state
-    # level 4 = station
-    # stationID, stationName, lat, lon, bin, binType, refStationID, refBin, len
 
-    locations = { row["groupName"]: {"id": row["groupID"], "states": {}} for row in data if row["level"] == "1" }
+    # Index every geographic group or station by its parent group ID.
+    children_by_parent = {}
 
+    for row in data:
+        parent_id = row.get("parentGroupID")
+
+        if parent_id is not None:
+            children_by_parent.setdefault(str(parent_id), []).append(row)
+
+    # Build the top-level region dictionary.
+    locations = {
+        row["groupName"]: {
+            "id": row["groupID"],
+            "states": {}
+        }
+        for row in data
+        if row.get("level") == "1"
+    }
+
+    # Build the state dictionaries and collect all descendant stations.
     for region_name, region_value in locations.items():
-        region_value["states"] = { row["groupName"]: {"id": row["groupID"], "stations": {}} for row in data
-                                   if row["level"] == "2" and row["parentGroupID"] == region_value["id"] }
 
-    for region_name, region_value in locations.items():
-        for state_name, state_value in region_value["states"].items():
-            for level_4_row in data:
-                if level_4_row["parentGroupID"] == state_value["id"]:
-                    if level_4_row["level"] == "4":
-                        state_value["stations"][level_4_row["stationID"]] = level_4_row
-                    elif level_4_row["level"] == "3":
-                        for level_3_row in data:
-                            if level_3_row["level"] == "4" and level_3_row["parentGroupID"] == level_4_row["groupID"]:
-                                state_value["stations"][level_3_row["stationID"]] = level_3_row
+        region_id = str(region_value["id"])
+
+        state_rows = [
+            row for row in data
+            if row.get("level") == "2"
+            and str(row.get("parentGroupID")) == region_id
+        ]
+
+        for state_row in state_rows:
+
+            state_name = state_row["groupName"]
+            state_id = str(state_row["groupID"])
+
+            state_value = {
+                "id": state_row["groupID"],
+                "stations": {}
+            }
+
+            # Traverse every nested group beneath this state.
+            pending = list(children_by_parent.get(state_id, []))
+            visited_groups = set()
+
+            while pending:
+
+                row = pending.pop()
+
+                # A station is identified by stationID, not its level.
+                station_id = row.get("stationID")
+
+                if station_id:
+                    state_value["stations"][station_id] = row
+                    continue
+
+                # Otherwise, continue through the child group.
+                group_id = row.get("groupID")
+
+                if group_id is None:
+                    continue
+
+                group_id = str(group_id)
+
+                if group_id in visited_groups:
+                    continue
+
+                visited_groups.add(group_id)
+
+                pending.extend(
+                    children_by_parent.get(group_id, [])
+                )
+
+            region_value["states"][state_name] = state_value
 
     return locations
 
@@ -1878,6 +1932,7 @@ if __name__ == "__main__":
     year = args.year
 
     locations = request_current_prediction_locations()
+    
     regions = get_available_locations(locations)
 
     # Uncomment to display all NOAA regions, states, and stations.
