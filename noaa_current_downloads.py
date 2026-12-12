@@ -477,6 +477,7 @@ def validate_year(value):
 # NOTES: Full metadata is cached for 30 days.
 # ============================================================
 
+
 def get_station_metadata(stations_df):
 
     project_folder = Path(__file__).resolve().parent
@@ -490,6 +491,37 @@ def get_station_metadata(stations_df):
 
     metadata_data = None
     valid_cache = None
+
+    # Selected station IDs must all be present in the metadata.
+    selected_ids = set(stations_df["station_id"].astype(str))
+
+    def validate_metadata(data):
+
+        if not isinstance(data, dict) or not isinstance(data.get("stations"), list):
+            raise ValueError(
+                "Expected a dictionary containing a 'stations' list."
+            )
+
+        metadata_df = pd.DataFrame(data["stations"])
+
+        if "id" not in metadata_df.columns:
+            raise ValueError(
+                "NOAA station metadata does not contain an 'id' field."
+            )
+
+        available_ids = set(
+            metadata_df["id"].dropna().astype(str)
+        )
+
+        missing_ids = sorted(selected_ids - available_ids)
+
+        if missing_ids:
+            raise ValueError(
+                f"NOAA metadata is missing {len(missing_ids)} selected "
+                f"station(s): {', '.join(missing_ids)}"
+            )
+
+        return metadata_df
 
     # Check whether an existing cache is less than 30 days old.
     for metadata_file in metadata_files:
@@ -511,15 +543,31 @@ def get_station_metadata(stations_df):
         except ValueError:
             continue
 
-    # Read valid cached metadata.
+    # Try reading and validating the existing cache.
     if valid_cache is not None:
 
-        print(f"\nReading cached NOAA metadata: {valid_cache.name}")
+        try:
+            print(f"\nReading cached NOAA metadata: {valid_cache.name}")
 
-        with valid_cache.open("r", encoding="utf-8") as file:
-            metadata_data = json.load(file)
+            with valid_cache.open("r", encoding="utf-8") as file:
+                metadata_data = json.load(file)
+
+            metadata_df = validate_metadata(metadata_data)
+
+        except (OSError, json.JSONDecodeError, ValueError) as error:
+
+            print(f"Cached metadata is invalid: {error}")
+            print("A fresh NOAA metadata download will be attempted.")
+
+            metadata_data = None
+            metadata_df = None
+            valid_cache = None
 
     else:
+        metadata_df = None
+
+    # Download fresh metadata if no usable cache was found.
+    if metadata_df is None:
 
         print("\nDownloading NOAA station metadata")
 
@@ -541,54 +589,39 @@ def get_station_metadata(stations_df):
 
         metadata_data = response.json()
 
-        # Remove previous metadata cache files.
-        for metadata_file in metadata_files:
-            metadata_file.unlink()
+        # Validate the new response BEFORE changing any cache files.
+        metadata_df = validate_metadata(metadata_data)
 
-        # Save the new metadata using a readable date.
+        # Save to a temporary file first.
         filename = f"station_metadata_{today:%Y_%m_%d}.json"
         metadata_path = project_folder / filename
+        temp_path = metadata_path.with_name(metadata_path.name + ".tmp")
 
-        with metadata_path.open("w", encoding="utf-8") as file:
-            json.dump(metadata_data, file, indent=2)
+        try:
+            with temp_path.open("w", encoding="utf-8") as file:
+                json.dump(metadata_data, file, indent=2)
+
+            # Replace the dated cache only after the write succeeds.
+            temp_path.replace(metadata_path)
+
+        finally:
+            # Remove an unfinished temporary file if one remains.
+            if temp_path.exists():
+                temp_path.unlink()
 
         print(f"Saved NOAA metadata: {filename}")
 
-    # Validate the metadata response before filtering. A cache or NOAA
-    # response that omits selected stations must not silently shrink the
-    # station list.
-    if not isinstance(metadata_data, dict) or not isinstance(metadata_data.get("stations"), list):
-        raise ValueError(
-            "NOAA station metadata has an unexpected structure: "
-            "expected a dictionary containing a 'stations' list."
-        )
+    # Retain only the cache that was successfully used or saved.
+    # Do this only after metadata has passed validation.
+    for metadata_file in metadata_files:
+        if metadata_file != valid_cache:
+            if metadata_df is not None and metadata_file.exists():
+                metadata_file.unlink()
 
-    metadata_df = pd.DataFrame(metadata_data["stations"])
-    if "id" not in metadata_df.columns:
-        raise ValueError("NOAA station metadata does not contain an 'id' field.")
-
-    # Retain only the stations selected by the user, then reconcile IDs.
-    selected_ids = set(stations_df["station_id"].astype(str))
-    available_ids = set(metadata_df["id"].dropna().astype(str))
-    missing_ids = sorted(selected_ids - available_ids)
-
-    if missing_ids:
-        raise ValueError(
-            f"NOAA metadata is missing {len(missing_ids)} selected station(s): "
-            + ", ".join(missing_ids)
-            + ". The program stopped rather than silently excluding them. "
-              "Refresh/check the metadata cache or verify these stations with NOAA."
-        )
-
+    # Retain only the stations selected by the user.
     metadata_df = metadata_df[
         metadata_df["id"].astype(str).isin(selected_ids)
     ].copy()
-
-    # Remove older cache files when using a valid existing cache.
-    if valid_cache is not None:
-        for metadata_file in metadata_files:
-            if metadata_file != valid_cache:
-                metadata_file.unlink()
 
     return metadata_df
 
