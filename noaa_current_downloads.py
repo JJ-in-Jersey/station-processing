@@ -421,10 +421,8 @@ def print_available_locations(locations):
 
     for region_name in locations.keys():
         print(" ", region_name)
-
         for state_name in locations[region_name]["states"].keys():
             print("  ", state_name)
-
             for station_id in locations[region_name]["states"][state_name]["stations"].keys():
                 print("   ", station_id)
 
@@ -633,7 +631,6 @@ def get_station_metadata(stations_df):
 # RETURNS: None. Prints station metadata and classification counts.
 # ============================================================
 
-
 def print_station_metadata(metadata_df):
 
     print("\nNOAA Station Metadata:")
@@ -658,7 +655,6 @@ def print_station_metadata(metadata_df):
     if "type" in metadata_df.columns:
         print("\nNOAA Metadata Record Classifications:")
         print(metadata_df["type"].value_counts().to_string())
-
         print("\nUnique Station IDs by Classification:")
 
         if "id" in metadata_df.columns:
@@ -668,10 +664,7 @@ def print_station_metadata(metadata_df):
             )
             print(unique_counts.to_string())
 
-        print(
-            "\nTotal unique NOAA station IDs:",
-            metadata_df["id"].nunique()
-        )
+        print("\nTotal unique NOAA station IDs:", metadata_df["id"].nunique())
 
 
 # ============================================================
@@ -942,6 +935,7 @@ def get_download_date_range(year):
 # RETURNS: Station ID after successfully saving its prediction data.
 # ============================================================
 
+
 def audit_prediction_data(
     station_id,
     station_type,
@@ -949,7 +943,7 @@ def audit_prediction_data(
     empty_chunks,
     expected_interval_minutes=None,
 ):
-    """Report coverage and duplicate/gap indicators without altering data."""
+    """Report data-quality problems without altering data."""
 
     timestamps = pd.to_datetime(combined_df["Time"], errors="coerce")
     invalid_times = int(timestamps.isna().sum())
@@ -958,44 +952,67 @@ def audit_prediction_data(
     if station_type == "S" and "Bin" in combined_df.columns:
         duplicate_columns.append("Bin")
 
-    duplicate_count = int(combined_df.duplicated(subset=duplicate_columns).sum())
-
-    print(f"  {station_id}: Data integrity check")
-    print(f"    Records received before deduplication: {len(combined_df):,}")
-    print(f"    First timestamp: {timestamps.min() if timestamps.notna().any() else 'unavailable'}")
-    print(f"    Last timestamp:  {timestamps.max() if timestamps.notna().any() else 'unavailable'}")
-    print(f"    Duplicate records by {', '.join(duplicate_columns)}: {duplicate_count:,}")
+    duplicate_count = int(
+        combined_df.duplicated(subset=duplicate_columns).sum()
+    )
 
     if invalid_times:
-        print(f"    WARNING: {invalid_times:,} records have unparseable timestamps.")
+        print(
+            f"    WARNING: {station_id}: "
+            f"{invalid_times:,} records have unparseable timestamps."
+        )
+
+    if duplicate_count:
+        print(
+            f"    WARNING: {station_id}: "
+            f"{duplicate_count:,} duplicate records by "
+            f"{', '.join(duplicate_columns)}."
+        )
 
     if empty_chunks:
-        print(f"    WARNING: {len(empty_chunks)} requested date chunk(s) returned no records:")
+        print(
+            f"    WARNING: {station_id}: "
+            f"{len(empty_chunks)} requested date chunk(s) returned no records:"
+        )
         for chunk_start, chunk_end in empty_chunks:
-            print(f"      {chunk_start:%Y-%m-%d} through {chunk_end:%Y-%m-%d}")
+            print(
+                f"      {chunk_start:%Y-%m-%d} through "
+                f"{chunk_end:%Y-%m-%d}"
+            )
 
-    # Harmonic requests use a six-minute interval. Subordinate max_slack
-    # predictions are event-based and must not be judged by fixed spacing.
+    # Harmonic requests use a six-minute interval.
+    # Subordinate max_slack predictions are event-based.
     if expected_interval_minutes is not None and timestamps.notna().sum() > 1:
+
         ordered = timestamps.dropna().sort_values().drop_duplicates()
         gaps = ordered.diff().dropna()
+
         expected = pd.Timedelta(minutes=expected_interval_minutes)
         large_gaps = gaps[gaps > expected * 1.5]
+
         if not large_gaps.empty:
-            tolerance_minutes = expected_interval_minutes * 1.5
             print(
-                f"    WARNING: {len(large_gaps):,} time gap(s) exceed "
+                f"    WARNING: {station_id}: "
+                f"{len(large_gaps):,} time gap(s) exceed "
                 f"the {expected_interval_minutes}-minute interval "
                 f"(1.5x tolerance); largest gap: {large_gaps.max()}."
             )
-        else:
-            tolerance_minutes = expected_interval_minutes * 1.5
-            print(
-                f"    No gaps greater than {tolerance_minutes:g} minutes detected."
-            )
-    elif station_type == "S":
-        print("    Fixed-interval gap test skipped (max_slack data are event-based).")
 
+    elif station_type == "S":
+        # No fixed-interval test for event-based predictions.
+        pass
+
+
+# ============================================================
+# FUNCTION: download_one_harmonic_station
+# PURPOSE: Download and combine NOAA harmonic surface-current
+#          predictions using the surface-nearest bin.
+# ARGS:
+#     station_id - NOAA station ID.
+#     output_folder - Output folder path.
+#     year - Requested dataset year.
+# RETURNS: Station ID after successfully saving its prediction data.
+# ============================================================
 
 def download_one_harmonic_station(station_id, output_folder, year):
 
@@ -1007,7 +1024,7 @@ def download_one_harmonic_station(station_id, output_folder, year):
      # Get the buffered download date range.
     start_date, end_date = get_download_date_range(year)
 
-    print(f"\nDownloading harmonic predictions: {station_id}")
+    print(f"Downloading {station_id} (H)", flush=True)
 
     station_data = []
     empty_chunks = []
@@ -1025,10 +1042,10 @@ def download_one_harmonic_station(station_id, output_folder, year):
             end_date
         )
 
-        print(
-            f"  {station_id}: {chunk_start:%Y-%m-%d} through "
-            f"{chunk_end:%Y-%m-%d}"
-        )
+        # print(
+        #     f"  {station_id}: {chunk_start:%Y-%m-%d} through "
+        #     f"{chunk_end:%Y-%m-%d}"
+        # )
 
         params = {
             "begin_date": chunk_start.strftime("%Y%m%d"),
@@ -1314,9 +1331,7 @@ def download_one_harmonic_station(station_id, output_folder, year):
 
     combined_df.to_csv(output_path, index=False)
 
-    print(
-        f"  {station_id}: Saved {len(combined_df):,} records"
-    )
+    print(f"  {station_id}: Saved {len(combined_df):,} records")
 
     return station_id
 
@@ -1342,7 +1357,7 @@ def download_one_subordinate_station(station_id, output_folder, year):
     # Get the buffered download date range.
     start_date, end_date = get_download_date_range(year)
 
-    print(f"\nDownloading subordinate predictions: {station_id}")
+    print(f"Downloading {station_id} (S)", flush=True)
 
     station_data = []
     empty_chunks = []
@@ -1357,10 +1372,10 @@ def download_one_subordinate_station(station_id, output_folder, year):
             end_date
         )
 
-        print(
-            f"  {station_id}: {chunk_start:%Y-%m-%d} through "
-            f"{chunk_end:%Y-%m-%d}"
-        )
+        # print(
+        #     f"  {station_id}: {chunk_start:%Y-%m-%d} through "
+        #     f"{chunk_end:%Y-%m-%d}"
+        # )
 
         params = {
             "begin_date": chunk_start.strftime("%Y%m%d"),
@@ -1934,7 +1949,6 @@ def download_predictions(
 
         if failed:
             print("\nFailed Station Details:")
-
             for station_id, error in failed:
                 print(f"  {station_id}: {error}")
         else:
@@ -1993,7 +2007,6 @@ def download_predictions(
 
     if overall_failed:
         print("\nFailed Station Details:")
-
         for station_type, station_id, error in overall_failed:
             print(f"  {station_type} {station_id}: {error}")
     else:
@@ -2119,10 +2132,7 @@ if __name__ == "__main__":
     print("Subordinate metadata records:", subordinate_record_count)
     print("Unique subordinate station IDs:", subordinate_station_count)
     print("Subordinate metadata records:", subordinate_record_count)
-    print(
-        "Unique subordinate station IDs selected for download:",
-        subordinate_station_count
-    )
+    print("Unique subordinate station IDs selected for download:", subordinate_station_count)
      
     # Create a fresh output folder with only selected download folders.
     download_selections = {
@@ -2145,8 +2155,7 @@ if __name__ == "__main__":
     print("Harmonic stations selected:", harmonic_station_count)
     print("Subordinate metadata records:", subordinate_record_count)
     print("Subordinate stations selected:", subordinate_station_count)
-    print("Total stations selected for download:",
-          harmonic_station_count + subordinate_station_count)
+    print("Total stations selected for download:", harmonic_station_count + subordinate_station_count)
     print("Output folder:", output_folder)
     print("Complete NOAA DataFrame shape:", df.shape)
 
