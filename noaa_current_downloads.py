@@ -19,6 +19,10 @@ NOAA_MAX_403_RETRIES = 6
 NOAA_INITIAL_403_BACKOFF = 2.0
 NOAA_MAX_403_BACKOFF = 30.0
 
+# Retry a complete station download when returned data is incomplete.
+DATA_COMPLETENESS_MAX_RETRIES = 2
+DATA_COMPLETENESS_INITIAL_BACKOFF = 5.0
+
 # Dataset date boundaries and raw download buffers.
 DATASET_START_MONTH = 12
 DATASET_START_DAY = 1
@@ -840,7 +844,7 @@ def get_download_date_range(year):
 # RETURNS: Station ID after successfully saving its prediction data.
 # ============================================================
 
-def download_one_harmonic_station(station_id, output_folder, year):
+def _download_one_harmonic_station_once(station_id, output_folder, year):
 
     base_url = (
         "https://api.tidesandcurrents.noaa.gov/"
@@ -1117,8 +1121,15 @@ def download_one_harmonic_station(station_id, output_folder, year):
                 f"{response.text[:500]}"
             )
 
-        if not chunk_df.empty:
-            station_data.append(chunk_df)
+        validate_download_chunk(
+            chunk_df,
+            station_id,
+            "H",
+            chunk_start,
+            chunk_end
+        )
+
+        station_data.append(chunk_df)
 
         chunk_start = next_month
 
@@ -1145,7 +1156,7 @@ def download_one_harmonic_station(station_id, output_folder, year):
     # Save one CSV file in the station's folder.
     output_path = (
         output_folder / f"{station_id}_H"
-        / f"raw_download_{station_id}.csv"
+        / f"raw_download_{station_id}.csv.part"
     )
 
     combined_df.to_csv(output_path, index=False)
@@ -1168,7 +1179,7 @@ def download_one_harmonic_station(station_id, output_folder, year):
 # RETURNS: Station ID after successfully saving its prediction data.
 # ============================================================
 
-def download_one_subordinate_station(station_id, output_folder, year):
+def _download_one_subordinate_station_once(station_id, output_folder, year):
 
     base_url = (
         "https://api.tidesandcurrents.noaa.gov/"
@@ -1455,9 +1466,16 @@ def download_one_subordinate_station(station_id, output_folder, year):
                 f"Response: {response.text[:500]}"
             )
 
+        validate_download_chunk(
+            chunk_df,
+            station_id,
+            "S",
+            chunk_start,
+            chunk_end
+        )
+
         # Append this date-range download.
-        if not chunk_df.empty:
-            station_data.append(chunk_df)
+        station_data.append(chunk_df)
 
         # Begin the next request on the day after this chunk ends.
         chunk_start = chunk_end + timedelta(days=1)
@@ -1486,7 +1504,7 @@ def download_one_subordinate_station(station_id, output_folder, year):
     # Save one CSV file in the subordinate station's folder.
     output_path = (
         output_folder / f"{station_id}_S"
-        / f"raw_download_{station_id}.csv"
+        / f"raw_download_{station_id}.csv.part"
     )
 
     combined_df.to_csv(output_path, index=False)
@@ -1497,6 +1515,254 @@ def download_one_subordinate_station(station_id, output_folder, year):
     )
 
     return station_id
+
+
+# ============================================================
+# FUNCTION: validate_download_chunk
+# PURPOSE: Verify that one NOAA response covers its requested dates.
+# ARGS:
+#     chunk_df - DataFrame returned for one requested date range.
+#     station_id - NOAA station ID.
+#     station_type - "H" harmonic or "S" subordinate.
+#     chunk_start - First requested date.
+#     chunk_end - Last requested date.
+# RETURNS: None. Raises ValueError if the response is incomplete.
+# NOTES:
+#     Subordinate predictions are event-based, so exact interval counts
+#     are not appropriate. A one-day boundary tolerance accommodates
+#     the time between subordinate current events.
+# ============================================================
+
+def validate_download_chunk(
+    chunk_df,
+    station_id,
+    station_type,
+    chunk_start,
+    chunk_end
+):
+
+    if chunk_df.empty:
+        raise ValueError(
+            f"{station_type} {station_id}: NOAA returned an empty "
+            f"response for {chunk_start} through {chunk_end}."
+        )
+
+    timestamps = pd.to_datetime(
+        chunk_df["Time"],
+        errors="coerce",
+        utc=True
+    ).dropna()
+
+    if timestamps.empty:
+        raise ValueError(
+            f"{station_type} {station_id}: No valid timestamps in "
+            f"the response for {chunk_start} through {chunk_end}."
+        )
+
+    first_time = timestamps.min()
+    last_time = timestamps.max()
+
+    requested_start = pd.Timestamp(chunk_start, tz="UTC")
+    requested_end = (
+        pd.Timestamp(chunk_end, tz="UTC")
+        + pd.Timedelta(days=1)
+        - pd.Timedelta(seconds=1)
+    )
+    tolerance = pd.Timedelta(days=1)
+
+    if first_time > requested_start + tolerance:
+        raise ValueError(
+            f"{station_type} {station_id}: Incomplete chunk at the "
+            f"beginning. Requested {chunk_start}; first record is "
+            f"{first_time}."
+        )
+
+    if last_time < requested_end - tolerance:
+        raise ValueError(
+            f"{station_type} {station_id}: Incomplete chunk at the "
+            f"end. Requested through {chunk_end}; last record is "
+            f"{last_time}."
+        )
+
+
+# ============================================================
+# FUNCTION: validate_complete_station_file
+# PURPOSE: Verify the combined station file covers the full dataset.
+# ARGS:
+#     file_path - Temporary CSV file.
+#     station_id - NOAA station ID.
+#     station_type - "H" harmonic or "S" subordinate.
+#     year - Requested dataset year.
+# RETURNS: None. Raises ValueError if coverage is incomplete.
+# ============================================================
+
+def validate_complete_station_file(
+    file_path,
+    station_id,
+    station_type,
+    year
+):
+
+    start_date, end_date = get_download_date_range(year)
+
+    df = pd.read_csv(file_path)
+
+    if df.empty or "Time" not in df.columns:
+        raise ValueError(
+            f"{station_type} {station_id}: Combined download is empty "
+            f"or has no Time column."
+        )
+
+    timestamps = pd.to_datetime(
+        df["Time"],
+        errors="coerce",
+        utc=True
+    ).dropna()
+
+    if timestamps.empty:
+        raise ValueError(
+            f"{station_type} {station_id}: Combined download contains "
+            f"no valid timestamps."
+        )
+
+    first_time = timestamps.min()
+    last_time = timestamps.max()
+
+    expected_years = set(range(start_date.year, end_date.year + 1))
+    actual_years = set(timestamps.dt.year.unique())
+    missing_years = sorted(expected_years - actual_years)
+
+    if missing_years:
+        raise ValueError(
+            f"{station_type} {station_id}: Missing calendar year(s) "
+            f"{missing_years}. Years present: {sorted(actual_years)}."
+        )
+
+    tolerance = pd.Timedelta(days=1)
+    expected_start = pd.Timestamp(start_date, tz="UTC")
+    expected_end = (
+        pd.Timestamp(end_date, tz="UTC")
+        + pd.Timedelta(days=1)
+        - pd.Timedelta(seconds=1)
+    )
+
+    if first_time > expected_start + tolerance:
+        raise ValueError(
+            f"{station_type} {station_id}: File starts too late. "
+            f"Expected coverage from {start_date}; first record is "
+            f"{first_time}."
+        )
+
+    if last_time < expected_end - tolerance:
+        raise ValueError(
+            f"{station_type} {station_id}: File ends too early. "
+            f"Expected coverage through {end_date}; last record is "
+            f"{last_time}."
+        )
+
+
+# ============================================================
+# FUNCTION: download_station_with_completeness_retries
+# PURPOSE: Retry an entire station download when data validation fails.
+# ARGS:
+#     station_id - NOAA station ID.
+#     output_folder - Stations output folder.
+#     year - Requested dataset year.
+#     station_type - "H" or "S".
+#     download_once - Existing station download implementation.
+# RETURNS: Station ID after validation and final-file promotion.
+# ============================================================
+
+def download_station_with_completeness_retries(
+    station_id,
+    output_folder,
+    year,
+    station_type,
+    download_once
+):
+
+    station_folder = output_folder / f"{station_id}_{station_type}"
+    final_path = station_folder / f"raw_download_{station_id}.csv"
+    temporary_path = station_folder / f"raw_download_{station_id}.csv.part"
+
+    for attempt in range(DATA_COMPLETENESS_MAX_RETRIES + 1):
+
+        # Remove any partial output left by an earlier attempt.
+        temporary_path.unlink(missing_ok=True)
+
+        try:
+            download_once(station_id, output_folder, year)
+
+            validate_complete_station_file(
+                temporary_path,
+                station_id,
+                station_type,
+                year
+            )
+
+            # Atomic rename: the final filename appears only after validation.
+            temporary_path.replace(final_path)
+
+            print(
+                f"  {station_type} {station_id}: "
+                f"Complete dataset validated and saved."
+            )
+
+            return station_id
+
+        except Exception as error:
+
+            temporary_path.unlink(missing_ok=True)
+
+            if attempt >= DATA_COMPLETENESS_MAX_RETRIES:
+                raise RuntimeError(
+                    f"{station_type} {station_id}: Download remained "
+                    f"incomplete after {attempt + 1} full attempts. "
+                    f"Last error: {error}"
+                ) from error
+
+            delay = DATA_COMPLETENESS_INITIAL_BACKOFF * (2 ** attempt)
+
+            print(
+                f"  {station_type} {station_id}: Download or coverage "
+                f"validation failed. Full retry "
+                f"{attempt + 1}/{DATA_COMPLETENESS_MAX_RETRIES} "
+                f"in {delay:.1f} seconds. Reason: {error}"
+            )
+
+            time.sleep(delay)
+
+
+# ============================================================
+# FUNCTION: download_one_harmonic_station
+# PURPOSE: Download, validate, and save one harmonic station.
+# ============================================================
+
+def download_one_harmonic_station(station_id, output_folder, year):
+
+    return download_station_with_completeness_retries(
+        station_id,
+        output_folder,
+        year,
+        "H",
+        _download_one_harmonic_station_once
+    )
+
+
+# ============================================================
+# FUNCTION: download_one_subordinate_station
+# PURPOSE: Download, validate, and save one subordinate station.
+# ============================================================
+
+def download_one_subordinate_station(station_id, output_folder, year):
+
+    return download_station_with_completeness_retries(
+        station_id,
+        output_folder,
+        year,
+        "S",
+        _download_one_subordinate_station_once
+    )
 
 
 # ============================================================

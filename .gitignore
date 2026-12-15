@@ -4,6 +4,9 @@ station_metadata_*.json
 # Generated current prediction data
 /stations/
 
+# python compiler output
+/__pycache__/
+
 # macOS
 .DS_Store
 
