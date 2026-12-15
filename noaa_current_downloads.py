@@ -679,131 +679,6 @@ def create_station_folders(download_selections):
 
 
 # ============================================================
-# FUNCTION: create_station_reference_files
-# PURPOSE: Create a GPX waypoint file and individual station
-#          text files using the cached NOAA metadata JSON.
-# ARGS:
-#     download_selections - Selected harmonic and subordinate stations.
-#     output_folder - Path to the stations output folder.
-# RETURNS: None. Creates the GPX and TXT reference files.
-# ============================================================
-
-def create_station_reference_files(download_selections, output_folder):
-
-    project_folder = Path(__file__).resolve().parent
-
-    # Locate the existing NOAA metadata JSON file.
-    metadata_files = sorted(
-        project_folder.glob("station_metadata_*.json"),
-        reverse=True
-    )
-
-    if not metadata_files:
-        raise FileNotFoundError(
-            "No NOAA station metadata JSON file was found."
-        )
-
-    metadata_path = metadata_files[0]
-
-    print(f"\nReading station reference data: {metadata_path.name}")
-
-    with metadata_path.open("r", encoding="utf-8") as file:
-        metadata_data = json.load(file)
-
-    # Build a lookup of selected station IDs and their types.
-    selected_stations = {}
-
-    for suffix, stations_df in download_selections.items():
-
-        if suffix not in ("H", "S"):
-            continue
-
-        for station_id in stations_df["station_id"].astype(str):
-            selected_stations[station_id] = suffix
-
-    # Set up the GPX document.
-    gpx_namespace = "http://www.topografix.com/GPX/1/1"
-    ET.register_namespace("", gpx_namespace)
-
-    def gpx_tag(name):
-        return f"{{{gpx_namespace}}}{name}"
-
-    root = ET.Element(
-        gpx_tag("gpx"),
-        {
-            "version": "1.1",
-            "creator": "NewStations"
-        }
-    )
-
-    processed_stations = set()
-
-    # Process the NOAA metadata records.
-    for station in metadata_data["stations"]:
-
-        station_id = str(station["id"])
-
-        if station_id not in selected_stations:
-            continue
-
-        # Avoid duplicate waypoints for the same station.
-        if station_id in processed_stations:
-            continue
-
-        processed_stations.add(station_id)
-
-        station_type = selected_stations[station_id]
-        station_name = str(station["name"])
-        latitude = float(station["lat"])
-        longitude = float(station["lng"])
-
-        folder_name = f"{station_id}_{station_type}"
-        station_folder = output_folder / folder_name
-
-        # Add the station waypoint to the GPX file.
-        waypoint = ET.SubElement(
-            root,
-            gpx_tag("wpt"),
-            {
-                "lat": str(latitude),
-                "lon": str(longitude)
-            }
-        )
-
-        ET.SubElement(waypoint, gpx_tag("name")).text = station_id
-        ET.SubElement(waypoint, gpx_tag("desc")).text = station_name
-        ET.SubElement(waypoint, gpx_tag("sym")).text = "Symbol-Pin-Green"
-        ET.SubElement(waypoint, gpx_tag("type")).text = station_type
-
-        # Create the individual station text file.
-        station_id = folder_name.rsplit("_", 1)[0]
-        text_path = station_folder / f"{station_id}.txt"
-        
-        with text_path.open("w", encoding="utf-8") as file:
-            file.write(f"Station ID: {station_id}\n")
-            file.write(f"Station Name: {station_name}\n")
-            file.write(f"Station Type: {station_type}\n")
-            file.write(f"Latitude: {latitude}\n")
-            file.write(f"Longitude: {longitude}\n")
-
-    # Write the combined GPX file.
-    gpx_path = output_folder / "stations.gpx"
-
-    tree = ET.ElementTree(root)
-    ET.indent(tree, space="    ")
-
-    tree.write(
-        gpx_path,
-        encoding="utf-8",
-        xml_declaration=True
-    )
-
-    print(
-        f"\nCreated station reference files for "
-        f"{len(processed_stations)} stations."
-    )
-
-# ============================================================
 # FUNCTION: get_download_date_range
 # PURPOSE: Calculate the buffered date range for NOAA downloads.
 # ARGS:
@@ -1805,16 +1680,328 @@ def track_station_worker(
 
 
 # ============================================================
+# FUNCTION: get_invariant_station_directions
+# PURPOSE: Read and validate invariant flood and ebb
+#          directions from a station's raw NOAA download.
+# ARGS:
+#     raw_file - Path to the station's raw CSV file.
+# RETURNS:
+#     Tuple containing mean flood and ebb directions.
+#     Missing directions are returned as None.
+# RAISES:
+#     ValueError if direction columns are missing or vary.
+# ============================================================
+
+def get_invariant_station_directions(raw_file):
+
+    raw_df = pd.read_csv(raw_file)
+
+    directions = []
+
+    for column in ["meanFloodDir", "meanEbbDir"]:
+
+        if column not in raw_df.columns:
+            raise ValueError(
+                f"Missing direction column: {column}"
+            )
+
+        unique_values = raw_df[column].drop_duplicates()
+
+        if len(unique_values) != 1:
+            raise ValueError(
+                f"{column} is not invariant: "
+                f"{len(unique_values)} distinct values found."
+            )
+
+        value = unique_values.iloc[0]
+
+        directions.append(
+            None if pd.isna(value) else value
+        )
+
+    return tuple(directions)
+
+
+# ============================================================
+# FUNCTION: create_station_reference_txt
+# PURPOSE: Create an individual station TXT reference file
+#          using the selected station metadata and validated
+#          directions from its raw NOAA download.
+# ARGS:
+#     station - Selected station metadata row.
+#     station_type - H or S.
+#     output_folder - Path to the stations output folder.
+# RETURNS:
+#     Path to the created TXT file.
+# ============================================================
+
+def create_station_reference_txt(
+    station,
+    station_type,
+    output_folder
+):
+
+    station_id = str(station["station_id"])
+
+    station_folder = (
+        Path(output_folder) / f"{station_id}_{station_type}"
+    )
+
+    raw_file = (
+        station_folder / f"raw_download_{station_id}.csv"
+    )
+
+    if not raw_file.exists():
+        raise FileNotFoundError(
+            f"Raw station file not found: {raw_file}"
+        )
+
+    flood_direction, ebb_direction = (
+        get_invariant_station_directions(raw_file)
+    )
+
+    txt_file = station_folder / f"{station_id}.txt"
+
+    with open(txt_file, "w", encoding="utf-8") as file:
+
+        file.write(f"Station ID: {station_id}\n")
+        file.write(f"Name: {station['station_name']}\n")
+        file.write(f"Type: {station_type}\n")
+        file.write(f"Latitude: {station['lat']}\n")
+        file.write(f"Longitude: {station['lon']}\n")
+
+        file.write(
+            f"Mean Flood Direction: "
+            f"{'' if flood_direction is None else flood_direction}\n"
+        )
+
+        file.write(
+            f"Mean Ebb Direction: "
+            f"{'' if ebb_direction is None else ebb_direction}\n"
+        )
+
+    return txt_file
+
+
+# ============================================================
+# FUNCTION: create_stations_gpx
+# PURPOSE: Generate a GPX waypoint file by scanning all
+#          individual station TXT reference files.
+# ARGS:
+#     output_folder - Path to the stations output folder.
+# RETURNS:
+#     Number of waypoints written.
+# ============================================================
+
+def create_stations_gpx(output_folder):
+
+    import xml.etree.ElementTree as ET
+
+    output_folder = Path(output_folder)
+
+    # Define GPX and NOAA extension namespaces.
+    gpx_namespace = "http://www.topografix.com/GPX/1/1"
+    extension_namespace = "urn:noaa-current-station-directions"
+
+    ET.register_namespace("", gpx_namespace)
+    ET.register_namespace("noaa", extension_namespace)
+
+    def gpx_tag(name):
+        return f"{{{gpx_namespace}}}{name}"
+
+    def extension_tag(name):
+        return f"{{{extension_namespace}}}{name}"
+
+    # Create GPX document.
+    gpx = ET.Element(
+        gpx_tag("gpx"),
+        {
+            "version": "1.1",
+            "creator": "NOAA Current Station Downloader"
+        }
+    )
+
+    required_fields = [
+        "Station ID",
+        "Name",
+        "Type",
+        "Latitude",
+        "Longitude",
+        "Mean Flood Direction",
+        "Mean Ebb Direction"
+    ]
+
+    valid_count = 0
+    invalid_files = []
+
+    # Scan all station folders for TXT reference files.
+    for txt_file in sorted(output_folder.glob("*/*.txt")):
+
+        try:
+            station_data = {}
+
+            with open(txt_file, "r", encoding="utf-8") as file:
+
+                for line in file:
+
+                    if ":" not in line:
+                        continue
+
+                    key, value = line.split(":", 1)
+
+                    station_data[key.strip()] = value.strip()
+
+            # Validate required fields.
+            missing_fields = [
+                field for field in required_fields
+                if field not in station_data
+            ]
+
+            if missing_fields:
+                raise ValueError(
+                    f"Missing fields: {', '.join(missing_fields)}"
+                )
+
+            station_id = station_data["Station ID"]
+            station_type = station_data["Type"]
+
+            if station_type not in ("H", "S"):
+                raise ValueError(
+                    f"Invalid station type: {station_type}"
+                )
+
+            if not station_id:
+                raise ValueError("Station ID is empty")
+
+            if not station_data["Name"]:
+                raise ValueError("Station name is empty")
+
+            # Validate coordinates.
+            latitude = float(station_data["Latitude"])
+            longitude = float(station_data["Longitude"])
+
+            if not (-90 <= latitude <= 90):
+                raise ValueError("Invalid latitude")
+
+            if not (-180 <= longitude <= 180):
+                raise ValueError("Invalid longitude")
+
+            # Validate direction values when present.
+            for field in [
+                "Mean Flood Direction",
+                "Mean Ebb Direction"
+            ]:
+
+                value = station_data[field]
+
+                if value:
+
+                    direction = float(value)
+
+                    if not 0 <= direction <= 360:
+                        raise ValueError(
+                            f"Invalid {field}: {value}"
+                        )
+
+            # Create GPX waypoint.
+            waypoint = ET.SubElement(
+                gpx,
+                gpx_tag("wpt"),
+                {
+                    "lat": str(latitude),
+                    "lon": str(longitude)
+                }
+            )
+
+            ET.SubElement(
+                waypoint,
+                gpx_tag("name")
+            ).text = station_id
+
+            ET.SubElement(
+                waypoint,
+                gpx_tag("desc")
+            ).text = station_data["Name"]
+
+            ET.SubElement(
+                waypoint,
+                gpx_tag("sym")
+            ).text = "Symbol-Spot-Green"
+
+            ET.SubElement(
+                waypoint,
+                gpx_tag("type")
+            ).text = station_type
+
+            # Store NOAA flood and ebb directions in extensions.
+            extensions = ET.SubElement(
+                waypoint,
+                gpx_tag("extensions")
+            )
+
+            ET.SubElement(
+                extensions,
+                extension_tag("meanFloodDir")
+            ).text = (
+                station_data["Mean Flood Direction"] or None
+            )
+
+            ET.SubElement(
+                extensions,
+                extension_tag("meanEbbDir")
+            ).text = (
+                station_data["Mean Ebb Direction"] or None
+            )
+
+            valid_count += 1
+
+        except Exception as error:
+
+            invalid_files.append(
+                (txt_file.name, str(error))
+            )
+
+    # Write the combined GPX file.
+    gpx_file = output_folder / "stations.gpx"
+
+    tree = ET.ElementTree(gpx)
+    ET.indent(tree, space="  ")
+
+    tree.write(
+        gpx_file,
+        encoding="utf-8",
+        xml_declaration=True
+    )
+
+    # Display generation summary.
+    print("\nSTATION GPX GENERATION")
+    print("======================")
+    print(f"Waypoints written: {valid_count:,}")
+    print(f"Invalid TXT files: {len(invalid_files):,}")
+    print(f"GPX file: {gpx_file}")
+
+    if invalid_files:
+
+        print("\nInvalid station files:")
+
+        for filename, error in invalid_files:
+            print(f"  {filename}: {error}")
+
+    return valid_count
+
+# ============================================================
 # FUNCTION: download_predictions
-# PURPOSE: Coordinate NOAA harmonic and subordinate downloads.
+# PURPOSE: Coordinate NOAA harmonic and subordinate downloads,
+#          create station reference TXT files, and generate
+#          the combined stations GPX file.
 # ARGS:
 #     download_selections - Dictionary containing the selected
 #                           harmonic ("H") and subordinate ("S")
 #                           station DataFrames.
 #     output_folder - Path to the stations output folder.
 #     year - Requested dataset year.
-# RETURNS: None. Saves one CSV file per downloadable station
-#          and displays individual and overall download summaries.
+# RETURNS: None. Saves station CSV and TXT files, generates
+#          stations.gpx, and displays download summaries.
 # ============================================================
 
 def download_predictions(
@@ -1827,11 +2014,13 @@ def download_predictions(
     station_groups = [
         (
             "Harmonic",
+            "H",
             download_selections["H"],
             download_one_harmonic_station
         ),
         (
             "Subordinate",
+            "S",
             download_selections["S"],
             download_one_subordinate_station
         )
@@ -1853,6 +2042,7 @@ def download_predictions(
     overall_http_requests = 0
     overall_http_time = 0.0
     overall_request_slots = 0
+
     overall_failure_counts = {
         event: 0 for event in HTTP_FAILURE_COUNTS
     }
@@ -1861,7 +2051,12 @@ def download_predictions(
     overall_max_concurrent_downloads = 0
 
     # Process harmonic and subordinate stations separately.
-    for station_type, selected_stations, download_function in station_groups:
+    for (
+        station_type,
+        station_type_code,
+        selected_stations,
+        download_function
+    ) in station_groups:
 
         station_ids = (
             selected_stations["station_id"]
@@ -1869,6 +2064,16 @@ def download_predictions(
             .drop_duplicates()
             .tolist()
         )
+
+        # Create a lookup for station metadata.
+        station_rows = selected_stations.drop_duplicates(
+            subset="station_id"
+        )
+
+        station_lookup = {
+            str(row["station_id"]): row
+            for _, row in station_rows.iterrows()
+        }
 
         total_stations = len(station_ids)
         overall_stations += total_stations
@@ -1902,6 +2107,7 @@ def download_predictions(
 
         completed = 0
         failed = []
+        reference_failed = []
 
         # Download stations concurrently.
         with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
@@ -1926,12 +2132,33 @@ def download_predictions(
                     future.result()
                     completed += 1
 
+                    # Create the station reference TXT file.
+                    try:
+
+                        create_station_reference_txt(
+                            station_lookup[station_id],
+                            station_type_code,
+                            output_folder
+                        )
+
+                    except Exception as error:
+
+                        reference_failed.append(
+                            (station_id, str(error))
+                        )
+
+                        print(
+                            f"Reference data error for "
+                            f"{station_id}: {error}"
+                        )
+
                     print(
                         f"Progress: {completed:,}/{total_stations:,} "
                         f"{station_type} stations completed."
                     )
 
                 except Exception as error:
+
                     failed.append((station_id, str(error)))
 
         elapsed_time = time.monotonic() - start_time
@@ -1952,6 +2179,7 @@ def download_predictions(
 
         # Accumulate overall download measurements.
         overall_completed += completed
+
         overall_failed.extend(
             (station_type, station_id, error)
             for station_id, error in failed
@@ -2029,12 +2257,31 @@ def download_predictions(
         print(f"Failed stations: {len(failed):,}")
 
         if failed:
+
             print("\nFailed Station Details:")
 
             for station_id, error in failed:
                 print(f"  {station_id}: {error}")
+
         else:
             print("No station failures.")
+
+        print(
+            f"\nStation reference files created: "
+            f"{completed - len(reference_failed):,}"
+        )
+
+        print(
+            f"Station reference failures: "
+            f"{len(reference_failed):,}"
+        )
+
+        if reference_failed:
+
+            print("\nStation Reference Failure Details:")
+
+            for station_id, error in reference_failed:
+                print(f"  {station_id}: {error}")
 
         print("\nHTTP Failure and Retry Measurements")
         print("------------------------------------")
@@ -2060,6 +2307,9 @@ def download_predictions(
         print(f"Maximum active station workers: {max_active_workers}")
         print(f"Maximum concurrent downloads: {max_concurrent}")
         print(f"Request throughput: {request_throughput:.3f} requests/second")
+
+    # Generate the combined GPX from all station TXT files.
+    create_stations_gpx(output_folder)
 
     # Calculate overall performance metrics.
     overall_throughput = (
@@ -2088,10 +2338,12 @@ def download_predictions(
     print(f"Failed stations: {len(overall_failed):,}")
 
     if overall_failed:
+
         print("\nFailed Station Details:")
 
         for station_type, station_id, error in overall_failed:
             print(f"  {station_type} {station_id}: {error}")
+
     else:
         print("No station failures.")
 
@@ -2227,7 +2479,6 @@ if __name__ == "__main__":
     }
 
     output_folder = create_station_folders(download_selections)
-    create_station_reference_files(download_selections, output_folder)
 
     # Display the overall station selection results.
     print("\nOverall Selection Summary")
@@ -2245,8 +2496,7 @@ if __name__ == "__main__":
           harmonic_station_count + subordinate_station_count)
     print("Output folder:", output_folder)
     print("Complete NOAA DataFrame shape:", df.shape)
-
-    # Download harmonic and subordinate predictions.
+  
     download_predictions(
         download_selections,
         output_folder,
