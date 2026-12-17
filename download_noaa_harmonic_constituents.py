@@ -1502,7 +1502,7 @@ def create_station_gpx(output_folder, stations):
             ET.SubElement(
                 waypoint,
                 "sym"
-            ).text = "Symbol-Pin-Green"
+            ).text = "Symbol-Spot-Red"
 
             waypoint_count += 1
 
