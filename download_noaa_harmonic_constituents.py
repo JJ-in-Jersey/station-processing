@@ -41,6 +41,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import xml.etree.ElementTree as ET
 
 import requests
+import shutil
 
 
 # ============================================================
@@ -1573,12 +1574,7 @@ def save_station_results(
 ):
 
     if OUTPUT_FOLDER.exists():
-
-        raise FileExistsError(
-            f"\nOutput folder already exists:\n{OUTPUT_FOLDER}\n\n"
-            "Nothing has been changed. Move or rename the existing "
-            "stations folder before running this downloader."
-        )
+        shutil.rmtree(OUTPUT_FOLDER)
 
     OUTPUT_FOLDER.mkdir(parents=True)
 
@@ -2111,16 +2107,6 @@ if __name__ == "__main__":
 
     print("\nNOAA HARMONIC CONSTITUENT DOWNLOADER")
     print("====================================")
-
-    # Protect existing station data before making API requests.
-    if OUTPUT_FOLDER.exists():
-
-        raise FileExistsError(
-            f"\nThe output folder already exists:\n{OUTPUT_FOLDER}\n\n"
-            "This script will not delete or overwrite it. "
-            "Move or rename that folder before proceeding."
-        )
-
     print("\nRetrieving NOAA geographic hierarchy...")
 
     locations_data = request_current_prediction_locations()
