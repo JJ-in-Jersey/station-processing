@@ -1417,23 +1417,18 @@ def write_station_reference(
             )
 
 
-
-# ============================================================
-# FUNCTION: create_station_gpx
-# PURPOSE: Create GPX waypoints for harmonic and subordinate
-#          stations. Weak stations are excluded.
-#
-# NOTES:
-#     Harmonic stations have already been filtered to include
-#     only their selected shallowest, successfully downloaded
-#     bin. Subordinate stations are included only when their
-#     corrections were successfully downloaded.
-#
-#     Stations with missing or invalid coordinates are skipped
-#     and reported.
-# ============================================================
-
 def create_station_gpx(output_folder, stations):
+    """
+    Create a GPX file containing harmonic and subordinate current stations.
+
+    Harmonic stations use Symbol-Spot-Green.
+    Subordinate stations use Symbol-Circle-Green.
+
+    Waypoint names contain the station ID, descriptions contain the
+    station name, and waypoint types identify H or S.
+
+    Invalid coordinates are reported and skipped.
+    """
 
     root = ET.Element(
         "gpx",
@@ -1443,6 +1438,11 @@ def create_station_gpx(output_folder, stations):
             "xmlns": "http://www.topografix.com/GPX/1/1"
         }
     )
+
+    symbols = {
+        "H": "Symbol-Spot-Green",
+        "S": "Symbol-Circle-Green"
+    }
 
     waypoint_count = 0
     skipped_count = 0
@@ -1502,7 +1502,7 @@ def create_station_gpx(output_folder, stations):
             ET.SubElement(
                 waypoint,
                 "sym"
-            ).text = "Symbol-Spot-Red"
+            ).text = symbols[station_type]
 
             waypoint_count += 1
 
@@ -2021,7 +2021,10 @@ def save_station_results(
         geographic = selected_stations[lookup_id]
 
         gpx_subordinate_stations.append({
-            "id": station_id,
+            "id": (
+                f"{station_id}-"
+                f"{subordinate_lookup[station_id.upper()]['data']['refStationId']}"
+            ),
             "name": records[0].get(
                 "name",
                 geographic.get("station_name", "")
@@ -2041,6 +2044,7 @@ def save_station_results(
                 )
             )
         })
+
 
     # --------------------------------------------------------
     # Create the final GPX file.
