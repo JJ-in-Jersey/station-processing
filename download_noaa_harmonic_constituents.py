@@ -553,9 +553,12 @@ def request_current_prediction_locations():
     return data["currPredGeoGroupList"]
 
 
+
 # ============================================================
 # FUNCTION: get_available_locations
 # PURPOSE: Build the region/state/station hierarchy.
+#          Recursively traverse all subordinate geographic
+#          groups to find stations at any hierarchy level.
 # ============================================================
 
 def get_available_locations(data):
@@ -569,6 +572,26 @@ def get_available_locations(data):
         if row["level"] == "1"
     }
 
+    # Build a parent-to-children lookup.
+    children = {}
+
+    for row in data:
+        children.setdefault(row["parentGroupID"], []).append(row)
+
+    # Recursively collect stations beneath a geographic group.
+    def collect_stations(group_id, stations):
+
+        for row in children.get(group_id, []):
+
+            if row.get("stationID"):
+
+                stations[row["stationID"]] = row
+
+            elif row.get("groupID"):
+
+                collect_stations(row["groupID"], stations)
+
+    # Build the region/state hierarchy.
     for region in locations.values():
 
         for row in data:
@@ -578,36 +601,14 @@ def get_available_locations(data):
                 and row["parentGroupID"] == region["id"]
             ):
 
-                region["states"][row["groupName"]] = {
+                state = {
                     "id": row["groupID"],
                     "stations": {}
                 }
 
-    for region in locations.values():
+                collect_stations(row["groupID"], state["stations"])
 
-        for state in region["states"].values():
-
-            for row in data:
-
-                if row["parentGroupID"] != state["id"]:
-                    continue
-
-                if row["level"] == "4":
-
-                    state["stations"][row["stationID"]] = row
-
-                elif row["level"] == "3":
-
-                    for station in data:
-
-                        if (
-                            station["level"] == "4"
-                            and station["parentGroupID"] == row["groupID"]
-                        ):
-
-                            state["stations"][
-                                station["stationID"]
-                            ] = station
+                region["states"][row["groupName"]] = state
 
     return locations
 
@@ -1209,6 +1210,9 @@ def download_subordinate_station(item):
     )
 
     data = noaa_get(url)
+    if station_id.upper() == "ACT3406":
+        print("\nDEBUG ACT3406 URL:", url)
+        print("DEBUG ACT3406 RESPONSE:", json.dumps(data, indent=2))
 
     # NOAA's response may contain the offsets directly or
     # inside a named collection.

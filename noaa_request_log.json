@@ -1,0 +1,3219 @@
+{
+  "request_count": 457,
+  "noaa_request_count": 457,
+  "response_seconds": 50.225,
+  "throttle_wait_seconds": 9224.201,
+  "max_active_http_requests": 2,
+  "max_active_workers": 40,
+  "failures": {
+    "403_responses": 0,
+    "429_responses": 0,
+    "5xx_responses": 0,
+    "other_4xx_responses": 0,
+    "timeout_errors": 0,
+    "connection_errors": 0,
+    "retry_attempts": 0,
+    "final_request_failures": 0
+  },
+  "requests": [
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/current_geo_groups.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.782,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.318,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1016/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.107,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1005/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.081,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1019/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.074,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1015/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.089,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1005/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.107,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1011/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.08,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0503/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.106,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1010/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.111,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1008/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.086,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0615/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.104,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1008/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.106,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0401/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.112,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0401/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.112,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1011/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.107,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0502/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.105,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1011/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.093,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1001/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.101,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0616/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.098,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0509/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.112,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1005/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.098,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0617/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.114,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1012/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.096,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0507/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.089,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1022/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.106,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0612/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.076,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1025/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.1,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1020/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.104,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1020/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.112,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0507/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.096,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1001/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.102,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1013/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.106,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0504/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.101,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0612/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.115,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0507/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.105,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1026/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.173,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0504/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.103,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1020/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.114,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0618/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.083,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1025/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.099,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1008/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.108,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1021/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.107,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1029/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.113,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1029/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.106,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1028/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.1,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1021/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.118,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0612/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.087,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1030/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.111,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1021/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.097,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0618/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.188,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1029/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.098,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1014/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.103,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0504/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.081,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1019/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.105,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1028/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.112,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0502/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.11,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1033/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.094,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0506/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.103,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1014/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.1,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0614/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.1,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1015/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.077,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1016/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.108,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0502/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.106,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1009/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.106,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1012/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.112,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1013/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.074,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0503/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.113,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1010/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.104,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0611/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.1,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1034/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.221,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1002/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.107,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1025/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.105,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1010/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.097,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1032/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.093,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1022/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.107,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1038/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.118,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0611/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.175,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0509/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.148,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1024/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.114,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1030/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.108,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1032/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.11,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1033/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 1.105,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0620/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.103,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0401/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.102,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1002/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.104,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1001/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.099,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1007/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.111,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1034/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.083,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1027/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.095,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1016/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.107,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1905/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.11,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0618/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.099,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0620/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.109,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1027/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.099,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0620/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.106,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1024/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.108,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1903/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.102,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1007/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.106,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1031/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.108,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1904/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.096,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1032/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.103,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1030/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.101,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1014/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.107,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1038/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.102,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0503/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.083,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1018/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.1,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0506/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.077,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1026/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.102,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1905/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.104,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1902/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.078,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1004/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.101,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1038/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.102,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1901/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.103,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1035/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.103,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1036/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.107,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1024/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.109,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1917/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.11,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1913/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.105,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1013/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.126,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1917/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.101,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1009/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.11,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1031/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.098,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1914/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.08,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1003/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.086,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1914/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.088,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1012/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.096,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0616/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.182,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0615/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.107,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1901/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.102,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1004/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.105,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1009/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.101,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1018/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.077,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0611/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.107,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1037/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.12,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1003/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.105,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1026/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.195,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1003/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.082,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1037/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.108,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1920/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.105,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1909/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.101,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1035/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.099,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1922/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.11,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0613/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.08,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1924/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.102,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1903/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.107,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1902/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.1,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1919/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.113,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1920/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.109,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1006/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.096,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0615/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.106,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1920/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.117,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1921/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.101,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1036/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.106,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1004/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.084,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1904/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.126,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1037/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.111,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0506/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.109,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0616/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.1,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/n01010/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.11,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1922/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.099,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1913/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.099,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1922/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.103,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1905/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.111,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1924/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.105,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/n05010/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.111,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1906/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.19,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1909/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.108,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1035/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.084,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1027/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.102,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/n03020/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.104,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1007/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.109,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0509/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.098,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1906/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.104,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1927/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.105,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0614/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.115,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1924/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.104,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/n07010/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.102,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1934/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.112,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1019/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.11,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1927/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.114,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0617/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.38,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1928/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.099,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1914/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.136,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0614/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.105,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1908/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.107,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1927/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.094,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1928/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.11,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1908/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.106,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1926/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.104,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/nl0101/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.109,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1036/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.109,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1931/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.125,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1903/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.099,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1931/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.102,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1023/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.107,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1931/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.106,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1932/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.103,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1930/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.107,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1033/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.105,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1932/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.104,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0613/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.099,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1023/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.181,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/n01010/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.116,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1901/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.103,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/n06010/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.097,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1018/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.077,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1023/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.123,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1002/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.105,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1904/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.103,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/n05010/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.116,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/n03020/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.102,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1928/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.105,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1934/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.103,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1930/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.113,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1906/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.106,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1930/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.1,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1918/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.104,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/n06010/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.1,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1919/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.088,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/n06010/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.108,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/n02010/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.104,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0617/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.099,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/n03020/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.101,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1919/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.242,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1902/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.113,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1921/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.109,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1915/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.087,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1915/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.522,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/n07010/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.102,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/HUR0613/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.107,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1915/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.145,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1017/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.102,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/n05010/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.087,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/n07010/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.11,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1921/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.101,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1017/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.106,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1017/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.11,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1006/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.105,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1918/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.083,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/NYH1918/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.095,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/LIS1006/harcon.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.103,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2496_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.097,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2386_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.112,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2396_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.104,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2466_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.075,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2301_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.076,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2476_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.094,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2441_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.129,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2311_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.099,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2381_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.098,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2486_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.096,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2306_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.081,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2346_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.128,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2356_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.102,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2281_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.096,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2401_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.106,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2521_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.096,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2416_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.105,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2511_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.102,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2451_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.096,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2436_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.11,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2596_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.113,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2546_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.082,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2481_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.105,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2586_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.099,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2266_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.096,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2456_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.109,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2491_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.102,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2721_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.101,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2326_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.108,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2361_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.099,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2366_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.101,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2691_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.12,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2616_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.1,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2291_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.105,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2556_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.117,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2471_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.111,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2536_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.087,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2276_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.106,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2666_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.102,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2786_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.165,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2316_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.115,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2331_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.103,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2671_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.145,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2611_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.131,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2541_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.103,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2391_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.101,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2751_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.111,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2571_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.118,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2341_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.097,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2426_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.105,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2296_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.186,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2871_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.108,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2886_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.113,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2371_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.104,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2406_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.104,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2756_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.08,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2591_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.124,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2816_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.098,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2506_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.096,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2531_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.11,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2501_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.092,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2866_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.104,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2841_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.097,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2726_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.101,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2946_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.097,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2716_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.105,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2976_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.085,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2996_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.105,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2686_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.093,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2776_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.108,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2796_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.101,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2891_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.105,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2746_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.094,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2986_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.128,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2851_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.116,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3016_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.111,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2701_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.1,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2811_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.101,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3011_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.109,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3026_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.113,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3096_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.082,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3006_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.108,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2956_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.111,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2771_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.106,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2846_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.1,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2676_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.102,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2961_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.112,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3121_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.108,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3126_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.104,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2801_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.102,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3156_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.108,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3111_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.1,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2951_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.103,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2526_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.106,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2781_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.124,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2901_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.105,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2421_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.102,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3151_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.102,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3041_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.098,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3161_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.15,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3176_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.1,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3091_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.104,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3196_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.114,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3061_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.102,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3171_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.102,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3181_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.106,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2681_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.095,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3286_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.103,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3296_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.1,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2376_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.104,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3321_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.149,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2761_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.106,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2711_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.095,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3056_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.098,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2856_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.108,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2911_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.105,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3226_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.083,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3256_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.103,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3376_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.105,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3411_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.105,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3356_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.109,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2941_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.098,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3381_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.105,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3366_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.099,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2966_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.099,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3186_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.099,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3386_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.099,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3136_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.094,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3131_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.085,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3426_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.075,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2936_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.102,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3511_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.094,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3261_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.1,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3481_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.084,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3491_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.082,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3236_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.09,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3201_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.104,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3046_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.118,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3341_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.076,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3601_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.101,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3541_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.099,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2606_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.087,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3421_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.11,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3081_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.101,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3331_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.08,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3301_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.108,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3596_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.14,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3681_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.111,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2766_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.103,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3621_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.099,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3416_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.106,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3191_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.106,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3496_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.097,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2991_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.106,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3501_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.083,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3711_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.094,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3306_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.104,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3326_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.154,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3751_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.101,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3766_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.095,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3116_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.104,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2861_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.068,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3531_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.098,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3346_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.076,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3646_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.1,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3901_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.105,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3721_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.092,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3906_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.1,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3431_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.102,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3211_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.097,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3826_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.076,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3546_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.093,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3691_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.104,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3956_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.094,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3931_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.108,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3976_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.107,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3861_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.098,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3406_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.083,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3726_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.098,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3486_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.088,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3946_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.095,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3876_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.097,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2876_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.076,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3506_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.075,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3846_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.104,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3911_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.098,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3841_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.098,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3536_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.098,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3106_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.105,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3611_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.103,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2561_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.084,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2821_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.106,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3866_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.099,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3571_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.1,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2906_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.071,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3076_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.103,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3891_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.081,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3781_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.108,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3556_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.106,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3966_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.106,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3676_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.085,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3696_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.095,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3051_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.065,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3656_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.075,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3971_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.103,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3271_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.105,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3926_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.075,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2806_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.09,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3801_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.112,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3921_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.099,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3936_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.105,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3671_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.103,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT2321_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.11,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3741_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.086,
+      "error": null
+    },
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/ACT3551_1/currentpredictionoffsets.json",
+      "attempt": 1,
+      "status_code": 200,
+      "elapsed_seconds": 0.11,
+      "error": null
+    }
+  ]
+}
